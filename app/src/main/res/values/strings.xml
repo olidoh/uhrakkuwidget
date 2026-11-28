@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Uhr-Akku-Widget</string>
+    <string name="widget_name">Uhr mit Akku</string>
+    <string name="widget_beschreibung">Analoge Uhr mit Datum und Akkustand</string>
+    <string name="akku_unbekannt">–</string>
+    <string name="info_titel">Uhr-Akku-Widget</string>
+    <string name="info_text">Diese App besteht nur aus einem Widget: einer analogen Uhr mit Datum und Akkustand.\n\nSo fügst du es hinzu: Startbildschirm lange gedrückt halten › Widgets › „Uhr-Akku-Widget“ auf den Startbildschirm ziehen.\n\nTippen auf das Widget aktualisiert den Akkustand sofort.</string>
+    <string name="info_hinzufuegen">Widget zum Startbildschirm hinzufügen</string>
+    <string name="info_nicht_unterstuetzt">Dein Startbildschirm unterstützt das direkte Hinzufügen nicht. Bitte füge das Widget über die Widget-Liste hinzu.</string>
+</resources>

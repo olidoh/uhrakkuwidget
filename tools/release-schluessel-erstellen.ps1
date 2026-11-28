@@ -1,0 +1,58 @@
+# Erstellt den Release-Signaturschluessel fuer das Uhr-Akku-Widget und die Datei keystore.properties.
+# Im eigenen Terminal ausfuehren; die Passwoerter tippen Sie selbst ein (sie werden nicht angezeigt).
+#
+# WICHTIG: Schluesseldatei UND Passwort sicher aufbewahren (z. B. Passwortmanager + Kopie auf einem
+# zweiten Datentraeger). Ohne diesen Schluessel kann die App in Intune / Google Play nicht mehr
+# aktualisiert werden.
+
+$ErrorActionPreference = 'Stop'
+$keytool  = 'C:\Program Files\Eclipse Adoptium\jdk-17.0.20.101-hotspot\bin\keytool.exe'
+$projekt  = Split-Path -Parent $PSScriptRoot
+# Alle Schluessel liegen zentral in HiDrive\Sync\Schluessel (Projekt liegt in HiDrive\Sync\Android\uhrakkuwidget)
+$ordner   = Join-Path (Split-Path -Parent (Split-Path -Parent $projekt)) 'Schluessel\UhrAkkuWidget'
+$schluessel = Join-Path $ordner 'uhrakkuwidget-release.jks'
+$eigenschaften = Join-Path $projekt 'keystore.properties'
+
+if (-not (Test-Path $keytool)) { throw "keytool nicht gefunden: $keytool" }
+if (Test-Path $schluessel) { throw "Es gibt bereits einen Schluessel: $schluessel  (nicht ueberschreiben!)" }
+New-Item -ItemType Directory -Force $ordner | Out-Null
+
+function Klartext([Security.SecureString]$s) {
+    [Runtime.InteropServices.Marshal]::PtrToStringBSTR([Runtime.InteropServices.Marshal]::SecureStringToBSTR($s))
+}
+$p1 = Klartext (Read-Host 'Neues Passwort fuer den Schluessel (mind. 8 Zeichen)' -AsSecureString)
+$p2 = Klartext (Read-Host 'Passwort wiederholen' -AsSecureString)
+if ($p1 -ne $p2) { throw 'Die Passwoerter stimmen nicht ueberein.' }
+if ($p1.Length -lt 8) { throw 'Das Passwort ist zu kurz.' }
+if ($p1 -match '[^\x21-\x7E]' -or $p1.Contains('"')) { throw 'Bitte keine Umlaute, Leerzeichen oder Anfuehrungszeichen im Passwort verwenden.' }
+$p1Datei = $p1.Replace('\', '\\')
+
+& $keytool -genkeypair -keystore $schluessel -storetype PKCS12 -alias uhrakkuwidget -keyalg RSA -keysize 4096 `
+    -validity 10000 -storepass $p1 -keypass $p1 -dname 'CN=Uhr-Akku-Widget, O=MOD, C=DE'
+if ($LASTEXITCODE -ne 0) { throw 'keytool ist fehlgeschlagen.' }
+
+# Relativ zum Projektordner, damit keystore.properties auf jedem Rechner (anderer Benutzername) passt
+$pfad = '../../Schluessel/UhrAkkuWidget/uhrakkuwidget-release.jks'
+@"
+# Release-Signatur fuer das Uhr-Akku-Widget - NICHT ins Git (steht in .gitignore)
+storeFile=$pfad
+storePassword=$p1Datei
+keyAlias=uhrakkuwidget
+keyPassword=$p1Datei
+"@ | Set-Content -Path $eigenschaften -Encoding ASCII
+
+# SHA-256 des Zertifikats (gehoert in EXPECTED_CERT_SHA256 im Workflow)
+$zert = New-Object Security.Cryptography.X509Certificates.X509Certificate2($schluessel, $p1)
+$sha256 = ([BitConverter]::ToString([Security.Cryptography.SHA256]::Create().ComputeHash($zert.RawData))).Replace('-', '').ToLower()
+$p1 = $null; $p2 = $null; $p1Datei = $null
+
+# Schluessel als Base64 fuer das GitHub-Secret KEYSTORE_BASE64 in die Zwischenablage legen
+[Convert]::ToBase64String([IO.File]::ReadAllBytes($schluessel)) | Set-Clipboard
+
+Write-Host ''
+Write-Host "Schluessel erstellt:     $schluessel"
+Write-Host "keystore.properties:     $eigenschaften"
+Write-Host "Zertifikat SHA-256:      $sha256"
+Write-Host ''
+Write-Host 'Der Schluessel liegt als Base64 in der Zwischenablage (fuer das GitHub-Secret KEYSTORE_BASE64).'
+Write-Host 'Bitte jetzt Schluesseldatei und Passwort sicher sichern.'

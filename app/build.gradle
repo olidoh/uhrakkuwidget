@@ -1,0 +1,55 @@
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.android'
+}
+
+// Release-Signatur: keystore.properties (nicht im Git) mit storeFile, storePassword, keyAlias, keyPassword.
+// Anlegen mit tools/release-schluessel-erstellen.ps1. Fehlt die Datei, entsteht ein unsigniertes Release.
+def signing = new Properties()
+def signingFile = rootProject.file('keystore.properties')
+if (signingFile.exists()) signingFile.withReader('UTF-8') { signing.load(it) }
+
+android {
+    namespace = 'de.mod.uhrakkuwidget'
+    compileSdk 36
+
+    defaultConfig {
+        // Paketname: nach der ersten Veroeffentlichung NIE mehr aendern.
+        applicationId 'de.mod.uhrakkuwidget'
+        minSdk 26
+        targetSdk 36
+        // versionCode bei JEDER Veroeffentlichung erhoehen (tools/version_erhoehen.py).
+        versionCode 1
+        versionName '1.0.0'
+    }
+
+    signingConfigs {
+        release {
+            if (signingFile.exists()) {
+                // relativ zum Projektordner (z. B. ../../Schluessel/...), damit es auf jedem Rechner passt
+                storeFile rootProject.file(signing.getProperty('storeFile'))
+                storePassword signing.getProperty('storePassword')
+                keyAlias signing.getProperty('keyAlias')
+                keyPassword signing.getProperty('keyPassword')
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            if (signingFile.exists()) signingConfig signingConfigs.release
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+kotlin {
+    jvmToolchain(17)
+}

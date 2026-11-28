@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Vorschau fuer die Widget-Liste (Android < 12) und die Info-Seite: Uhr auf 10:10 -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="200dp" android:height="200dp"
+    android:viewportWidth="200" android:viewportHeight="200">
+    <path android:fillColor="#FF000000" android:pathData="M18,0h164a18,18 0 0,1 18,18v164a18,18 0 0,1 -18,18h-164a18,18 0 0,1 -18,-18v-164a18,18 0 0,1 18,-18z" />
+    <group android:scaleX="0.94" android:scaleY="0.94" android:pivotX="100" android:pivotY="100"><path android:strokeColor="#FFFFFFFF" android:strokeWidth="1.6"
+        android:pathData="M8.0,100.0a92.0,92.0 0 1,0 184.0,0a92.0,92.0 0 1,0 -184.0,0" /><path android:strokeColor="#FFFFFFFF" android:strokeWidth="1.6" android:strokeLineCap="round"
+        android:pathData="M100.00,8.00L100.00,19.00M146.00,20.33L140.50,29.85M179.67,54.00L170.15,59.50M192.00,100.00L181.00,100.00M179.67,146.00L170.15,140.50M146.00,179.67L140.50,170.15M100.00,192.00L100.00,181.00M54.00,179.67L59.50,170.15M20.33,146.00L29.85,140.50M8.00,100.00L19.00,100.00M20.33,54.00L29.85,59.50M54.00,20.33L59.50,29.85" /><group android:rotation="-55" android:pivotX="100" android:pivotY="100"><path android:fillColor="#FFFFFFFF" android:pathData="M97.90,106.0L98.90,48.0L101.10,48.0L102.10,106.0Z" /></group><group android:rotation="60" android:pivotX="100" android:pivotY="100"><path android:fillColor="#FFFFFFFF" android:pathData="M98.20,108.0L99.20,20.0L100.80,20.0L101.80,108.0Z" /></group></group>
+</vector>
