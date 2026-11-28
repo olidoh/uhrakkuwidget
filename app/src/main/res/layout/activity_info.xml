@@ -31,31 +31,11 @@
             android:text="@string/info_text"
             android:textAppearance="@android:style/TextAppearance.Material.Body1" />
 
-        <TextView
-            android:id="@+id/widget_ueberschrift"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
-            android:textAppearance="@android:style/TextAppearance.Material.Subhead" />
-
-        <LinearLayout
-            android:id="@+id/widget_liste"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:orientation="vertical" />
-
         <Button
             android:id="@+id/hinzufuegen"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="24dp"
             android:text="@string/info_hinzufuegen" />
-
-        <TextView
-            android:id="@+id/version"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
-            android:textAppearance="@android:style/TextAppearance.Material.Caption" />
     </LinearLayout>
 </ScrollView>
