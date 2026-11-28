@@ -33,8 +33,9 @@ lädt zu Managed Google Play hoch (Intune holt die App von dort) und legt das AP
 4. **SHA-256 eintragen:** den Wert aus Schritt 2 (Kleinbuchstaben, ohne Doppelpunkte) als `EXPECTED_CERT_SHA256`
    im Workflow eintragen (oder Claude geben).
 5. **Erste Version von Hand anlegen:** Die Google-Play-API kann nur Updates hochladen, keine neue App anlegen.
-   Daher die allererste Version einmalig als private App hochladen: Workflow mit „hochladen“ **aus** starten,
-   das APK aus den Artefakten des Laufs laden, dann im Intune Admin Center › Apps › Android › Hinzufügen ›
+   Daher die allererste Version einmalig als private App hochladen. Das signierte APK bekommst du entweder
+   lokal (`gradlew assembleRelease` im Projektordner, ergibt `app\build\outputs\apk\release\app-release.apk`)
+   oder aus den Artefakten eines Workflow-Laufs mit „hochladen“ **aus**. Dann im Intune Admin Center › Apps › Android › Hinzufügen ›
    Managed Google Play-App › **Private Apps** › „+“ mit Titel „Uhr-Akku-Widget“ und dem APK anlegen
    (dauert bis zu 10 Minuten, bis sie erscheint). App genehmigen, synchronisieren und Gruppen zuweisen.
 6. **Dienstkonto berechtigen:** In der Play Console (Entwicklerkonto der privaten Apps) unter *Nutzer und Berechtigungen*
