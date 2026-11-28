@@ -131,6 +131,8 @@ jobs:
           echo "Signatur OK ($ist)"
 
       - uses: actions/upload-artifact@v4
+        # Volles Artefakt-Kontingent soll die Veroeffentlichung nicht verhindern
+        continue-on-error: true
         with:
           name: ${{ steps.apk.outputs.file }}
           path: ${{ steps.apk.outputs.file }}
