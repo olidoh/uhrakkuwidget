@@ -18,6 +18,10 @@ on:
         description: 'Zu Google Play hochladen (aus = nur bauen und pruefen)'
         type: boolean
         default: true
+      nur_github_release:
+        description: 'Nur GitHub-Release mit APK anlegen, ohne Play-Upload (fuer die erste Version, die von Hand in Intune hochgeladen wird)'
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -64,7 +68,7 @@ jobs:
           if [ "$GITHUB_REF_TYPE" = "tag" ] && [ "$GITHUB_REF_NAME" != "v$name" ]; then
             echo "::error::Tag $GITHUB_REF_NAME passt nicht zu versionName $name in app/build.gradle"; exit 1
           fi
-          if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ] && [ "${{ inputs.upload }}" = "true" ]; then
+          if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ] && { [ "${{ inputs.upload }}" = "true" ] || [ "${{ inputs.nur_github_release }}" = "true" ]; }; then
             [ "$GITHUB_REF_NAME" = "main" ] || { echo "::error::Veroeffentlichen nur von main"; exit 1; }
             if git ls-remote --exit-code --tags origin "refs/tags/v$name" >/dev/null; then
               echo "::error::Version $name wurde bereits veroeffentlicht (Tag v$name existiert). Version erhoehen."; exit 1
@@ -139,7 +143,7 @@ jobs:
           retention-days: 30
 
       - name: Zu Google Play hochladen
-        if: github.event_name == 'push' || inputs.upload
+        if: github.event_name == 'push' || (inputs.upload && !inputs.nur_github_release)
         env:
           PLAY_SERVICE_ACCOUNT_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
         run: |
@@ -152,7 +156,7 @@ jobs:
             --track "${{ inputs.track || 'production' }}"
 
       - name: GitHub-Release mit APK (fuer Geraete ohne Play Store)
-        if: github.ref_type == 'tag' || (github.event_name == 'workflow_dispatch' && inputs.upload && inputs.track == 'production')
+        if: github.ref_type == 'tag' || (github.event_name == 'workflow_dispatch' && (inputs.nur_github_release || (inputs.upload && inputs.track == 'production')))
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
