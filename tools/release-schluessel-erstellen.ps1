@@ -6,14 +6,34 @@
 # aktualisiert werden.
 
 $ErrorActionPreference = 'Stop'
-$keytool  = 'C:\Program Files\Eclipse Adoptium\jdk-17.0.20.101-hotspot\bin\keytool.exe'
+# keytool suchen: JAVA_HOME, PATH, Android Studio (jbr), installierte JDKs
+function Finde-Keytool {
+    $kandidaten = @()
+    if ($env:JAVA_HOME) { $kandidaten += Join-Path $env:JAVA_HOME 'bin\keytool.exe' }
+    $imPfad = Get-Command keytool.exe -ErrorAction SilentlyContinue
+    if ($imPfad) { $kandidaten += $imPfad.Source }
+    $wurzeln = @($env:ProgramFiles, ${env:ProgramFiles(x86)}, $env:LOCALAPPDATA) | Where-Object { $_ }
+    foreach ($w in $wurzeln) {
+        foreach ($muster in @('Android\Android Studio*\jbr\bin\keytool.exe', 'Programs\Android Studio*\jbr\bin\keytool.exe',
+                              'Eclipse Adoptium\*\bin\keytool.exe', 'Java\*\bin\keytool.exe', 'Microsoft\jdk*\bin\keytool.exe',
+                              'Zulu\*\bin\keytool.exe', 'BellSoft\*\bin\keytool.exe', 'Amazon Corretto\*\bin\keytool.exe')) {
+            $kandidaten += Get-ChildItem -Path (Join-Path $w $muster) -ErrorAction SilentlyContinue |
+                Sort-Object FullName -Descending | ForEach-Object FullName
+        }
+    }
+    $kandidaten | Where-Object { $_ -and (Test-Path $_) } | Select-Object -First 1
+}
+$keytool  = Finde-Keytool
 $projekt  = Split-Path -Parent $PSScriptRoot
 # Alle Schluessel liegen zentral in HiDrive\Sync\Schluessel (Projekt liegt in HiDrive\Sync\Android\uhrakkuwidget)
 $ordner   = Join-Path (Split-Path -Parent (Split-Path -Parent $projekt)) 'Schluessel\UhrAkkuWidget'
 $schluessel = Join-Path $ordner 'uhrakkuwidget-release.jks'
 $eigenschaften = Join-Path $projekt 'keystore.properties'
 
-if (-not (Test-Path $keytool)) { throw "keytool nicht gefunden: $keytool" }
+if (-not $keytool) {
+    throw 'keytool nicht gefunden (kein Java/JDK und kein Android Studio gefunden). Abhilfe: in PowerShell "winget install EclipseAdoptium.Temurin.17.JDK" ausfuehren, neues Fenster oeffnen, Skript erneut starten.'
+}
+Write-Host "keytool: $keytool"
 if (Test-Path $schluessel) { throw "Es gibt bereits einen Schluessel: $schluessel  (nicht ueberschreiben!)" }
 New-Item -ItemType Directory -Force $ordner | Out-Null
 
