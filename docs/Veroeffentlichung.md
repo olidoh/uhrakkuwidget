@@ -11,7 +11,7 @@ lädt zu Managed Google Play hoch (Intune holt die App von dort) und legt das AP
 | Paketname | `de.mod.uhrakkuwidget` |
 | Signaturschlüssel | `uhrakkuwidget-release.jks`, liegt in `HiDrive\Sync\Schluessel\UhrAkkuWidget` |
 | Quellcode lokal | `HiDrive\Sync\Android\uhrakkuwidget` (Git-Klon von olidoh/uhrakkuwidget) |
-| Zertifikat SHA-256 | steht als `EXPECTED_CERT_SHA256` im Workflow (einmalig nach dem Anlegen des Schlüssels eintragen) |
+| Zertifikat SHA-256 | `a867bc938cf6bb744a247309e902ef559cd8f175c70f6d347bfa8bff043f79b9` (`EXPECTED_CERT_SHA256` im Workflow) |
 | Play App Signing | **nicht einschalten** – sonst passen Play-Version und Direkt-APK nicht mehr zusammen |
 
 ## Einmalige Einrichtung

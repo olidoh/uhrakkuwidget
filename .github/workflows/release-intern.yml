@@ -28,9 +28,9 @@ concurrency:
 
 env:
   PACKAGE_NAME: de.mod.uhrakkuwidget
-  # SHA-256 des Release-Zertifikats (uhrakkuwidget-release.jks). Nach dem Anlegen des Schluessels EINMAL eintragen, danach NIE aendern.
+  # SHA-256 des Release-Zertifikats (uhrakkuwidget-release.jks, CN=Uhr-Akku-Widget). NIE aendern.
   # Weicht der Build davon ab, bricht der Workflow ab: andere Signatur = kein Update moeglich.
-  EXPECTED_CERT_SHA256: ''
+  EXPECTED_CERT_SHA256: a867bc938cf6bb744a247309e902ef559cd8f175c70f6d347bfa8bff043f79b9
 
 jobs:
   release:
