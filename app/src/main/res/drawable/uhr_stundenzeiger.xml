@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Stundenzeiger: kurz, leicht spitz zulaufend -->
+<!-- Stundenzeiger: kurz, leicht spitz zulaufend. 1000dp gross, damit AnalogClock immer nur verkleinert (es vergroessert nie) und Zeiger zum Zifferblatt passen -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="200dp" android:height="200dp"
+    android:width="1000dp" android:height="1000dp"
     android:viewportWidth="200" android:viewportHeight="200">
     <path android:fillColor="#FFFFFFFF" android:pathData="M97.90,106.0L98.90,48.0L101.10,48.0L102.10,106.0Z" />
 </vector>

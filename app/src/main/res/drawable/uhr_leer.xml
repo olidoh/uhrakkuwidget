@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Unsichtbares "Zifferblatt" fuer AnalogClock: legt nur die Bezugsgroesse (1000dp) fest.
+     Das sichtbare Zifferblatt mit Datum und Akkustand zeichnet Zifferblatt.kt als Bild. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="1000dp" android:height="1000dp"
+    android:viewportWidth="200" android:viewportHeight="200">
+    <path android:fillColor="#00000000" android:pathData="M0,0h1v1h-1z" />
+</vector>
