@@ -5,7 +5,11 @@
     <string name="widget_beschreibung">Analoge Uhr mit Datum und Akkustand</string>
     <string name="akku_unbekannt">–</string>
     <string name="info_titel">Uhr-Akku-Widget</string>
-    <string name="info_text">Diese App besteht nur aus einem Widget: einer analogen Uhr mit Datum und Akkustand.\n\nSo fügst du es hinzu: Startbildschirm lange gedrückt halten › Widgets › „Uhr-Akku-Widget“ auf den Startbildschirm ziehen.\n\nTippen auf das Widget aktualisiert den Akkustand sofort. Farben und Transparenz änderst du ab Android 12 über langes Drücken auf das Widget › „Widget-Einstellungen“. Die Größe änderst du durch langes Drücken und Ziehen an den Rändern.</string>
+    <string name="info_text">Diese App besteht aus einem Widget: einer analogen Uhr mit Datum und Akkustand.
+
+So fügst du es hinzu: Startbildschirm lange gedrückt halten › Widgets › „Uhr-Akku-Widget“ auf den Startbildschirm ziehen.
+
+Farben und Transparenz: einfach auf das Widget tippen. Die Größe änderst du durch langes Drücken und Ziehen an den Rändern.</string>
     <string name="info_hinzufuegen">Widget zum Startbildschirm hinzufügen</string>
     <string name="info_nicht_unterstuetzt">Dein Startbildschirm unterstützt das direkte Hinzufügen nicht. Bitte füge das Widget über die Widget-Liste hinzu.</string>
     <string name="einst_titel">Widget-Einstellungen</string>
@@ -18,4 +22,9 @@
     <string name="einst_hinweis_groesse">Größe ändern: Widget lange gedrückt halten und an den Rändern ziehen.</string>
     <string name="einst_zuruecksetzen">Zurücksetzen</string>
     <string name="einst_speichern">Übernehmen</string>
+    <string name="info_version">Version %1$s</string>
+    <string name="info_widgets">Deine Widgets</string>
+    <string name="info_keine_widgets">Noch kein Widget auf dem Startbildschirm.</string>
+    <string name="info_einstellen">Farben und Transparenz einstellen</string>
+    <string name="info_einstellen_nr">Widget %1$d einstellen</string>
 </resources>

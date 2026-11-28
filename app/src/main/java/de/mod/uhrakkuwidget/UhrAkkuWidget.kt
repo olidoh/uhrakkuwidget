@@ -18,10 +18,10 @@ import android.widget.RemoteViews
  * Widget mit analoger Uhr, Datum und Akkustand.
  *
  * Die Zeiger laufen von selbst (AnalogClock im Layout).
- * Zifferblatt, Datum und Akkustand zeichnet Zifferblatt.kt als ein Bild; das Bild erneuert dieser Provider: beim Anlegen, beim Tippen auf das Widget und
+ * Zifferblatt, Datum und Akkustand zeichnet Zifferblatt.kt als ein Bild; das Bild erneuert dieser Provider: beim Anlegen, nach den Einstellungen und
  * ueber einen sparsamen Alarm alle 5 Minuten, der das Geraet nicht aufweckt.
  * (ACTION_BATTERY_CHANGED kann seit Android 8 nicht mehr im Manifest empfangen werden.)
- * Farben und Transparenz kommen aus den Einstellungen des jeweiligen Widgets.
+ * Farben und Transparenz kommen aus den Einstellungen des jeweiligen Widgets; Tippen auf das Widget oeffnet sie.
  */
 class UhrAkkuWidget : AppWidgetProvider() {
 
@@ -71,7 +71,8 @@ class UhrAkkuWidget : AppWidgetProvider() {
         fun aktualisieren(context: Context, manager: AppWidgetManager, ids: IntArray) {
             for (id in ids) {
                 val views = ansichtErstellen(context, Einstellungen.laden(context, id))
-                views.setOnClickPendingIntent(android.R.id.background, aktualisierenIntent(context))
+                // Tippen oeffnet die Einstellungen dieses Widgets (funktioniert mit jedem Startbildschirm)
+                views.setOnClickPendingIntent(android.R.id.background, einstellungenIntent(context, id))
                 manager.updateAppWidget(id, views)
             }
         }
@@ -109,6 +110,20 @@ class UhrAkkuWidget : AppWidgetProvider() {
                 aktualisierenIntent(context),
             )
         }
+
+        fun einstellungenOeffnen(context: Context, widgetId: Int): Intent =
+            Intent(context, EinstellungenActivity::class.java)
+                .putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, widgetId)
+                // eindeutige Daten, damit jedes Widget seinen eigenen PendingIntent bekommt
+                .setData(android.net.Uri.parse("uhrakkuwidget://einstellungen/$widgetId"))
+
+        private fun einstellungenIntent(context: Context, widgetId: Int): PendingIntent =
+            PendingIntent.getActivity(
+                context,
+                widgetId,
+                einstellungenOeffnen(context, widgetId).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+            )
 
         private fun aktualisierenIntent(context: Context): PendingIntent =
             PendingIntent.getBroadcast(
