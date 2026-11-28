@@ -1,16 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- 2x2 Zellen. updatePeriodMillis ist nur die Rueckfallebene; den Akkustand aktualisiert ein Alarm alle 5 Minuten. -->
+<!-- 2x2 Zellen, frei in der Groesse aenderbar. Einstellungen sind optional und ab Android 12 jederzeit erreichbar. updatePeriodMillis ist nur die Rueckfallebene; den Akkustand aktualisiert ein Alarm alle 5 Minuten. -->
 <appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:configure="de.mod.uhrakkuwidget.EinstellungenActivity"
     android:description="@string/widget_beschreibung"
     android:initialLayout="@layout/widget_uhr"
     android:minWidth="110dp"
     android:minHeight="110dp"
-    android:minResizeWidth="80dp"
-    android:minResizeHeight="80dp"
+    android:minResizeWidth="60dp"
+    android:minResizeHeight="60dp"
     android:previewImage="@drawable/widget_vorschau"
     android:previewLayout="@layout/widget_uhr"
     android:resizeMode="horizontal|vertical"
     android:targetCellWidth="2"
     android:targetCellHeight="2"
     android:updatePeriodMillis="1800000"
-    android:widgetCategory="home_screen|keyguard" />
+    android:widgetCategory="home_screen|keyguard"
+    android:widgetFeatures="reconfigurable|configuration_optional" />
