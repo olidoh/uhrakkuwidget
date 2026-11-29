@@ -8,3 +8,4 @@ Android-Widget „Uhr-Akku-Widget“ (Kotlin, Paket `de.mod.uhrakkuwidget`): ana
 - Niemals lesen, ausgeben oder committen: `keystore.properties`, `*.jks`, Dienstkonto-JSON.
 - Schlägt die Signaturprüfung fehl: abbrechen und dem Nutzer melden, nichts „reparieren“.
 - `gh workflow run` geht nicht (GraphQL gesperrt), REST nutzen: `gh api -X POST repos/olidoh/uhrakkuwidget/actions/workflows/release-intern.yml/dispatches -f ref=main -f 'inputs[upload]=true' -f 'inputs[track]=production'`
+- Store-Eintrag (Texte, Symbol, Grafik, Screenshots) liegt in `play/` und geht per Workflow `store-eintrag.yml` zu Google Play (`inputs[hochladen]=true`), siehe `docs/Veroeffentlichung.md`.

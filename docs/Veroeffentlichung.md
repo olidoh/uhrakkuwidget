@@ -61,3 +61,26 @@ lädt zu Managed Google Play hoch (Intune holt die App von dort) und legt das AP
 | `Version … bereits veröffentlicht` | Diese Version gibt es schon → Ablauf Schritt 2. |
 | HTTP 404 `Package not found` | App existiert in Play noch nicht → Einrichtung Schritt 5. |
 | HTTP 403 / `The caller does not have permission` | Dienstkonto hat für diese App keine Release-Rechte → Einrichtung Schritt 6. |
+
+## Store-Eintrag
+
+Texte, Symbol, Vorstellungsgrafik und Screenshots liegen im Ordner `play/`:
+
+| Datei | Inhalt |
+|---|---|
+| `play/de-DE/titel.txt` | App-Name, max. 30 Zeichen |
+| `play/de-DE/kurzbeschreibung.txt` | Kurzbeschreibung, max. 80 Zeichen |
+| `play/de-DE/beschreibung.txt` | Vollständige Beschreibung, max. 4000 Zeichen |
+| `play/icon-512.png` | App-Symbol 512 × 512 |
+| `play/feature-graphic.png` | Vorstellungsgrafik 1024 × 500 |
+| `play/screenshots/telefon/` | Handy-Screenshots, 2 bis 8, alphabetisch sortiert |
+| `play/screenshots/tablet7/`, `tablet10/` | optional, Tablet-Screenshots |
+
+Ändern, pushen, dann Workflow `store-eintrag.yml` starten:
+
+```
+gh api -X POST repos/olidoh/uhrakkuwidget/actions/workflows/store-eintrag.yml/dispatches -f ref=main -f 'inputs[hochladen]=true'
+```
+
+Ohne `hochladen=true` prüft der Workflow nur (Längen, Bildgrößen) und zeigt den aktuellen Eintrag bei Google Play.
+Er ersetzt jeweils alle Bilder eines Typs. Eine neue App-Version ist dafür nicht nötig.

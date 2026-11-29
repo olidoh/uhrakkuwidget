@@ -1,0 +1,11 @@
+Das Uhr-Akku-Widget zeigt auf dem Startbildschirm eine analoge Uhr. Darin stehen oben das Datum, zum Beispiel „Sa., 28 Nov.“, und unten der Akkustand, zum Beispiel „78 %“.
+
+Funktionen
+• Analoge Uhr, Datum und Akkustand auf einen Blick
+• Frei skalierbar – die Uhr bleibt rund und mittig
+• Farben je Widget einstellbar (ab Android 12): Hintergrund, Transparenz, Zeiger, Zifferblatt und Schrift
+• Ein Knopf in der App legt das Widget direkt auf den Startbildschirm
+• Akkustand wird etwa alle fünf Minuten und beim Antippen aktualisiert, ohne das Gerät aufzuwecken
+
+Keine Berechtigungen, kein Internet, keine Werbung.
+Quellcode unter der Apache-Lizenz 2.0.
