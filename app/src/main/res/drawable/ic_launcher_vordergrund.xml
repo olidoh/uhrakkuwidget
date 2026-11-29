@@ -2,7 +2,10 @@
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp" android:height="108dp"
     android:viewportWidth="108" android:viewportHeight="108">
-    <group android:translateX="21" android:translateY="21" android:scaleX="0.33" android:scaleY="0.33"><path android:strokeColor="#FFFFFFFF" android:strokeWidth="5"
-        android:pathData="M8.0,100.0a92.0,92.0 0 1,0 184.0,0a92.0,92.0 0 1,0 -184.0,0" /><path android:strokeColor="#FFFFFFFF" android:strokeWidth="5" android:strokeLineCap="round"
-        android:pathData="M100.00,8.00L100.00,19.00M146.00,20.33L140.50,29.85M179.67,54.00L170.15,59.50M192.00,100.00L181.00,100.00M179.67,146.00L170.15,140.50M146.00,179.67L140.50,170.15M100.00,192.00L100.00,181.00M54.00,179.67L59.50,170.15M20.33,146.00L29.85,140.50M8.00,100.00L19.00,100.00M20.33,54.00L29.85,59.50M54.00,20.33L59.50,29.85" /><group android:rotation="-55" android:pivotX="100" android:pivotY="100"><path android:fillColor="#FFFFFFFF" android:pathData="M97.90,106.0L98.90,48.0L101.10,48.0L102.10,106.0Z" /></group><group android:rotation="60" android:pivotX="100" android:pivotY="100"><path android:fillColor="#FFFFFFFF" android:pathData="M98.20,108.0L99.20,20.0L100.80,20.0L101.80,108.0Z" /></group></group>
+    <!-- Uhr mit Akku -->
+    <path android:strokeColor="#FFFFB300" android:strokeWidth="4.2" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M54,28 A22,22 0 1,1 53.99,28 Z" />
+    <path android:strokeColor="#FFFFE7A3" android:strokeWidth="3.6" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M54,48 L54,36 M54,48 L63,44" />
+    <path android:fillColor="#FFFFE7A3" android:pathData="M54,45 A3,3 0 1,1 53.99,45 Z" />
+    <path android:fillColor="#FF80DEEA" android:pathData="M47,60 L60,60 A1.5,1.5 0 0,1 61.5,61.5 L61.5,62.5 L63,62.5 L63,65.5 L61.5,65.5 L61.5,66.5 A1.5,1.5 0 0,1 60,68 L47,68 A1.5,1.5 0 0,1 45.5,66.5 L45.5,61.5 A1.5,1.5 0 0,1 47,60 Z" />
+    <path android:fillColor="#FF1B1F3B" android:pathData="M54,62 L59.5,62 L59.5,66 L54,66 Z" />
 </vector>
