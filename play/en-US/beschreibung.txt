@@ -1,0 +1,11 @@
+The Clock Battery Widget shows an analog clock on your home screen, with the date at the top and the battery level at the bottom, for example "78 %".
+
+Features
+• Analog clock, date and battery level at a glance
+• Freely resizable – the clock stays round and centered
+• Colors adjustable per widget (Android 12 and later): background, transparency, hands, dial and text
+• A button in the app places the widget directly on the home screen
+• Battery level is updated about every five minutes and when tapped, without waking the device
+
+No permissions, no internet, no ads.
+The app is in German. Source code under the Apache License 2.0.
