@@ -31,6 +31,12 @@
             </intent-filter>
         </activity>
 
+        <!-- Aktualisiert das Widget beim Einstecken des Ladegeraets (Ladesymbol) -->
+        <service
+            android:name=".LadenJob"
+            android:exported="false"
+            android:permission="android.permission.BIND_JOB_SERVICE" />
+
         <receiver
             android:name=".UhrAkkuWidget"
             android:exported="false"

@@ -4,8 +4,9 @@
     <string name="widget_name">Uhr mit Akku</string>
     <string name="widget_beschreibung">Analoge Uhr mit Datum und Akkustand</string>
     <string name="akku_unbekannt">–</string>
+    <string name="akku_laedt_beschreibung">%1$s, wird geladen</string>
     <string name="info_titel">Uhr-Akku-Widget</string>
-    <string name="info_text">Diese App besteht nur aus einem Widget: einer analogen Uhr mit Datum und Akkustand.\n\nSo fügst du es hinzu: Startbildschirm lange gedrückt halten › Widgets › „Uhr-Akku-Widget“ auf den Startbildschirm ziehen.\n\nTippen auf das Widget aktualisiert den Akkustand sofort. Farben und Transparenz änderst du ab Android 12 über langes Drücken auf das Widget › „Widget-Einstellungen“. Die Größe änderst du durch langes Drücken und Ziehen an den Rändern.</string>
+    <string name="info_text">Diese App besteht nur aus einem Widget: einer analogen Uhr mit Datum und Akkustand.\n\nSo fügst du es hinzu: Startbildschirm lange gedrückt halten › Widgets › „Uhr-Akku-Widget“ auf den Startbildschirm ziehen.\n\nEin kleiner Blitz neben dem Akkustand zeigt, dass das Gerät geladen wird. Tippen auf das Widget aktualisiert den Akkustand sofort. Farben und Transparenz änderst du ab Android 12 über langes Drücken auf das Widget › „Widget-Einstellungen“. Die Größe änderst du durch langes Drücken und Ziehen an den Rändern.</string>
     <string name="info_hinzufuegen">Widget zum Startbildschirm hinzufügen</string>
     <string name="info_nicht_unterstuetzt">Dein Startbildschirm unterstützt das direkte Hinzufügen nicht. Bitte füge das Widget über die Widget-Liste hinzu.</string>
     <string name="einst_titel">Widget-Einstellungen</string>
