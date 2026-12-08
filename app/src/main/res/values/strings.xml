@@ -18,4 +18,5 @@
     <string name="einst_hinweis_groesse">Größe ändern: Widget lange gedrückt halten und an den Rändern ziehen.</string>
     <string name="einst_zuruecksetzen">Zurücksetzen</string>
     <string name="einst_speichern">Übernehmen</string>
+    <string name="anleitung">Anleitung</string>
 </resources>

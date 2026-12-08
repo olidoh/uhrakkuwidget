@@ -4,11 +4,21 @@ import android.app.Activity
 import android.appwidget.AppWidgetManager
 import android.content.ComponentName
 import android.os.Bundle
+import android.view.Menu
+import android.view.MenuItem
 import android.widget.Button
 import android.widget.Toast
 
 /** Kurze Erklaerung beim Oeffnen der App und Knopf, um das Widget direkt anzuheften. */
 class InfoActivity : Activity() {
+
+    override fun onCreateOptionsMenu(menu: Menu): Boolean {
+        anleitungEintragen(menu)
+        return true
+    }
+
+    override fun onOptionsItemSelected(item: MenuItem): Boolean =
+        anleitungGewaehlt(item) || super.onOptionsItemSelected(item)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

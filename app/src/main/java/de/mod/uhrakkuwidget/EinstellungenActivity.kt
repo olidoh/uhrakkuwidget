@@ -6,6 +6,8 @@ import android.content.Intent
 import android.graphics.Color
 import android.graphics.drawable.GradientDrawable
 import android.os.Bundle
+import android.view.Menu
+import android.view.MenuItem
 import android.view.View
 import android.widget.Button
 import android.widget.FrameLayout
@@ -25,6 +27,14 @@ class EinstellungenActivity : Activity() {
     private lateinit var vorschau: FrameLayout
     private lateinit var transparenzWert: TextView
     private val farbReihen = mutableMapOf<String, LinearLayout>()
+
+    override fun onCreateOptionsMenu(menu: Menu): Boolean {
+        anleitungEintragen(menu)
+        return true
+    }
+
+    override fun onOptionsItemSelected(item: MenuItem): Boolean =
+        anleitungGewaehlt(item) || super.onOptionsItemSelected(item)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
